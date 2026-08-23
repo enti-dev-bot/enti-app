@@ -1,0 +1,1 @@
+Repurpose the open-source Hermes desktop app into the ENTI App. Build in this separate workspace so the installed Hermes app remains safe. Establish ENTI-owned source and updates, give ENTI its own identity and local data, create a fast development loop, and improve the interface and features step by step while preserving the ability to bring in useful upstream Hermes updates.

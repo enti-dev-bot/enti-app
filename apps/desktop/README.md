@@ -1,13 +1,12 @@
-# Hermes Desktop ☤
+# ENTI Desktop
 
 <p align="center">
-  <a href="https://github.com/NousResearch/hermes-agent/releases"><img src="https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-FFD700?style=for-the-badge" alt="Download"></a>
-  <a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://discord.gg/NousResearch"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
+  <a href="https://github.com/enti-dev-bot/enti-app/releases"><img src="https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-4C6FFF?style=for-the-badge" alt="Download"></a>
+  <a href="https://github.com/enti-dev-bot/enti-app"><img src="https://img.shields.io/badge/Source-ENTI-4C6FFF?style=for-the-badge" alt="ENTI source"></a>
+  <a href="https://github.com/enti-dev-bot/enti-app/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
 </p>
 
-**The native desktop app for [Hermes Agent](../../README.md) — the self-improving AI agent from [Nous Research](https://nousresearch.com).** Same agent, same skills, same memory as the CLI and gateway, in a polished native window — chat with streaming tool output, side-by-side previews, a file browser, voice, and settings, no terminal required. Available for **macOS, Windows, and Linux**.
+**ENTI Desktop is the ENTI-owned application built on the open-source [Hermes Agent](../../README.md) core from [Nous Research](https://nousresearch.com).** ENTI keeps the mature agent, skills, and memory architecture while owning its app identity, local data, source repository, and update channel. See [`ENTI.md`](../../ENTI.md) for the fork and update workflow.
 
 <table>
 <tr><td><b>Chat with the full agent</b></td><td>Streaming responses, live tool activity, structured tool summaries, and the same conversation history as every other Hermes surface.</td></tr>
@@ -22,25 +21,27 @@
 
 ## Install
 
-### Install with Hermes (recommended)
+### Developer build
 
-Already have the Hermes CLI? Just run:
+Install dependencies at the repository root, then run:
 
 ```bash
-hermes desktop
+npm install
+cd apps/desktop
+npm run dev
 ```
 
-It builds and launches the GUI against your existing install — same config, keys, sessions, and skills. If Desktop cannot find a usable runtime or saved remote connection, first launch lets you connect to an existing Hermes gateway or install Hermes locally. Local onboarding then walks you through choosing a provider and model.
+The ENTI build defaults to `~/.enti` and separate Electron application data, so it can run alongside an installed Hermes app.
 
 ### Prebuilt installers
 
-Prebuilt installers are built and distributed via [the Hermes Desktop website.](https://hermes-agent.nousresearch.com/).
+Prebuilt installers will be distributed through [ENTI GitHub Releases](https://github.com/enti-dev-bot/enti-app/releases).
 
 ---
 
 ## Updating
 
-The app checks for updates in the background and offers a one-click update when one is ready. You can also update any time from the CLI:
+The app checks the ENTI repository for updates in the background. Its active updater follows the ENTI runtime checkout's `origin`.
 
 ```bash
 hermes update
@@ -209,31 +210,31 @@ Boot logs land in `HERMES_HOME/logs/desktop.log` (includes backend output and re
 
 ```bash
 # Force a clean first-launch setup
-rm "$HOME/.hermes/hermes-agent/.hermes-bootstrap-complete"
+rm "$HOME/.enti/hermes-agent/.hermes-bootstrap-complete"
 # Rebuild a broken Python venv
-rm -rf "$HOME/.hermes/hermes-agent/venv"
+rm -rf "$HOME/.enti/hermes-agent/venv"
 # Reset a stuck macOS microphone prompt (macOS only)
-tccutil reset Microphone com.nousresearch.hermes
+tccutil reset Microphone ai.enti.desktop
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
 # Force a clean first-launch setup
-Remove-Item "$env:LOCALAPPDATA\hermes\hermes-agent\.hermes-bootstrap-complete"
+Remove-Item "$env:LOCALAPPDATA\enti\hermes-agent\.hermes-bootstrap-complete"
 # Rebuild a broken Python venv
-Remove-Item -Recurse -Force "$env:LOCALAPPDATA\hermes\hermes-agent\venv"
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\enti\hermes-agent\venv"
 ```
 
-> The default Hermes home on Windows is `%LOCALAPPDATA%\hermes`. Set the `HERMES_HOME` env var if you've relocated it.
+> The default ENTI agent home on Windows is `%LOCALAPPDATA%\enti`. Set the inherited `HERMES_HOME` bridge only for development or a deliberate relocation.
 
 ---
 
 ## Community
 
-- 💬 [Discord](https://discord.gg/NousResearch)
-- 📖 [Documentation](https://hermes-agent.nousresearch.com/docs/)
-- 🐛 [Issues](https://github.com/NousResearch/hermes-agent/issues)
+- 🧭 [ENTI source and releases](https://github.com/enti-dev-bot/enti-app)
+- 📖 [Inherited Hermes documentation](https://hermes-agent.nousresearch.com/docs/)
+- 🐛 [ENTI issues](https://github.com/enti-dev-bot/enti-app/issues)
 
 ---
 
@@ -241,4 +242,4 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\hermes\hermes-agent\venv"
 
 MIT — see [LICENSE](../../LICENSE).
 
-Built by [Nous Research](https://nousresearch.com).
+ENTI-specific changes are maintained by ENTI. The underlying Hermes Agent was built by [Nous Research](https://nousresearch.com); see [`NOTICE.md`](../../NOTICE.md).

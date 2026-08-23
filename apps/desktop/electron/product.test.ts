@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict'
+
+import { test } from 'vitest'
+
+import PACKAGE from '../package.json' with { type: 'json' }
+import PRODUCT from '../product.json' with { type: 'json' }
+
+import { canonicalGitHubRemote, OFFICIAL_REPO_CANONICAL, OFFICIAL_REPO_HTTPS_URL } from './update-remote'
+
+test('desktop package identity agrees with the ENTI product contract', () => {
+  assert.equal(PACKAGE.name, 'enti-app')
+  assert.equal(PACKAGE.productName, PRODUCT.appName)
+  assert.equal(PACKAGE.repository.url, `git+${PRODUCT.repository.httpsUrl}`)
+  assert.equal(PACKAGE.build.appId, PRODUCT.appId)
+  assert.equal(PACKAGE.build.protocols[0]?.schemes[0], PRODUCT.deepLinkScheme)
+  assert.equal(PACKAGE.build.mac.extendInfo.CFBundleDisplayName, PRODUCT.appName)
+})
+
+test('desktop updater recognizes the ENTI repository, not upstream, as official', () => {
+  assert.equal(OFFICIAL_REPO_HTTPS_URL, PRODUCT.repository.httpsUrl)
+  assert.equal(canonicalGitHubRemote(OFFICIAL_REPO_HTTPS_URL), OFFICIAL_REPO_CANONICAL)
+  assert.notEqual(canonicalGitHubRemote(PRODUCT.upstream.httpsUrl), OFFICIAL_REPO_CANONICAL)
+})
+
+test('ENTI and Hermes use different app, storage, and deep-link identities', () => {
+  assert.notEqual(PRODUCT.appId, 'com.nousresearch.hermes')
+  assert.notEqual(PRODUCT.homeDirectoryName, '.hermes')
+  assert.notEqual(PRODUCT.deepLinkScheme, 'hermes')
+})

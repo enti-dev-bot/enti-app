@@ -1,0 +1,24 @@
+{
+  "appName": "ENTI",
+  "agentName": "ENTI Agent",
+  "appId": "ai.enti.desktop",
+  "deepLinkScheme": "enti",
+  "devDeepLinkScheme": "enti-dev",
+  "homeDirectoryName": ".enti",
+  "nousDiagnosticsUploadEnabled": false,
+  "repository": {
+    "owner": "enti-dev-bot",
+    "name": "enti-app",
+    "httpsUrl": "https://github.com/enti-dev-bot/enti-app.git",
+    "webUrl": "https://github.com/enti-dev-bot/enti-app",
+    "releasesUrl": "https://github.com/enti-dev-bot/enti-app/releases",
+    "issuesUrl": "https://github.com/enti-dev-bot/enti-app/issues",
+    "rawBaseUrl": "https://raw.githubusercontent.com/enti-dev-bot/enti-app"
+  },
+  "upstream": {
+    "owner": "NousResearch",
+    "name": "hermes-agent",
+    "httpsUrl": "https://github.com/NousResearch/hermes-agent.git",
+    "webUrl": "https://github.com/NousResearch/hermes-agent"
+  }
+}

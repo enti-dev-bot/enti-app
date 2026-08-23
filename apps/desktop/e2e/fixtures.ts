@@ -98,8 +98,8 @@ export interface Sandbox {
 }
 
 export function createSandbox(prefix: string): Sandbox {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), `hermes-e2e-${prefix}-${Math.random()}`))
-  const hermesHome = path.join(root, 'hermes-home')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), `enti-e2e-${prefix}-${Math.random()}`))
+  const hermesHome = path.join(root, 'enti-home')
   const userDataDir = path.join(root, 'electron-user-data')
 
   fs.mkdirSync(hermesHome, { recursive: true })

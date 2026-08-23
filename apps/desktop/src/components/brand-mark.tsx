@@ -1,19 +1,25 @@
 import { cn } from '@/lib/utils'
 
-const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
-
-// Brand badge: nous-girl mark on a white tile, identical in light/dark.
-// Fills the tile (softly rounded); size via className (default size-14).
+// The ENTI three-line mark, shared with the ENTI web product.
 export function BrandMark({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
-      className={cn(
-        'inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white',
-        className
-      )}
+      className={cn('inline-flex size-14 shrink-0 items-center justify-center text-foreground', className)}
       {...props}
     >
-      <img alt="" className="size-full object-contain" src={assetPath('nous-girl.jpg')} />
+      <svg
+        aria-hidden="true"
+        className="size-full"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="butt"
+        strokeWidth="2.4"
+        viewBox="0 0 30 30"
+      >
+        <line x1="12.5" x2="17.5" y1="8" y2="8" />
+        <line x1="7.5" x2="22.5" y1="15" y2="15" />
+        <line x1="10.5" x2="19.5" y1="22" y2="22" />
+      </svg>
     </span>
   )
 }

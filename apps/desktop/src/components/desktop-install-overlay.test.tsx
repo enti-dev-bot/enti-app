@@ -90,18 +90,19 @@ afterEach(() => {
 })
 
 describe('DesktopInstallOverlay first-run setup', () => {
-  it('shows the remote/local choice without installer progress', async () => {
+  it('shows only the ENTI local install choice by default', async () => {
     installDesktopMock(
       bootstrapState({
-        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent' }
+        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent' }
       })
     )
 
     render(<DesktopInstallOverlay />)
 
     expect(await screen.findByText('Set up ENTI')).toBeTruthy()
-    expect(screen.getByText('Connect to existing ENTI')).toBeTruthy()
+    expect(screen.queryByText('Connect to existing ENTI')).toBeNull()
     expect(screen.getByText('Install ENTI locally')).toBeTruthy()
+    expect(screen.getByText('C:\\Users\\me\\AppData\\Local\\enti\\enti-agent')).toBeTruthy()
     expect(screen.queryByText(/steps complete/i)).toBeNull()
     expect(screen.queryByText(/Fetching installer manifest/i)).toBeNull()
   })
@@ -109,7 +110,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
   it('continues local bootstrap only when Install ENTI locally is selected', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
-        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent' }
+        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent' }
       })
     )
 
@@ -131,7 +132,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
   it('surfaces a recoverable error when the local-bootstrap bridge is unavailable', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
-        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent' }
+        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent' }
       })
     )
 
@@ -150,7 +151,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
   it('keeps the local-start error when the first snapshot commits under the click', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
-        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent' }
+        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent' }
       })
     )
 
@@ -173,7 +174,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
   it('clears a stale local-start error when a repair presents a different root', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
-        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent' }
+        setupChoice: { platform: 'win32', activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent' }
       })
     )
 
@@ -190,7 +191,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
         type: 'setup-choice',
         active: false,
         platform: 'win32',
-        activeRoot: 'C:\\Users\\me\\AppData\\Local\\hermes\\hermes-agent-repaired'
+        activeRoot: 'C:\\Users\\me\\AppData\\Local\\enti\\enti-agent-repaired'
       })
     })
 
@@ -204,7 +205,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     )
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
 
@@ -220,7 +221,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     )
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     expect(await screen.findByText('Gateway URL')).toBeTruthy()
@@ -257,7 +258,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       return { mode: 'remote' }
     })
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
@@ -316,7 +317,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     desktop.probeConnectionConfig.mockReturnValue(pendingProbe)
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     const urlInput = await screen.findByPlaceholderText('https://gateway.example.com/hermes')
@@ -369,7 +370,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     desktop.testConnectionConfig.mockReturnValue(pendingTest)
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
@@ -420,7 +421,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     })
     desktop.applyConnectionConfig.mockRejectedValue(new Error('remote apply failed'))
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
@@ -472,7 +473,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     })
     desktop.applyConnectionConfig.mockResolvedValue({ mode: 'remote' })
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     fireEvent.click(await screen.findByText('Connect to existing ENTI'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
@@ -528,7 +529,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     )
 
-    render(<DesktopInstallOverlay />)
+    render(<DesktopInstallOverlay showExistingGatewaySetup />)
 
     expect(await screen.findByText('ENTI needs a one-time install')).toBeTruthy()
 

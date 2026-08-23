@@ -135,14 +135,14 @@ Desktop supports a managed local backend, explicit remote gateways, and Hermes
 Cloud connections. Remote and cloud modes use the same remote-capability path;
 authentication and discovery differ, not the renderer feature model.
 
-When no usable local runtime or saved remote connection exists, the first-run
-screen offers **Connect to existing Hermes** before starting the local installer.
-Desktop probes the gateway to discover token or OAuth authentication, requires a
-successful HTTP and WebSocket connection test, and saves the connection using
-the same encrypted Desktop configuration used by Settings. A saved remote
-connection bypasses this choice on later launches. The regular Desktop build
-still includes the local-install option; this is a remote operating mode, not a
-separate client-only application.
+When no usable local runtime or saved remote connection exists, the ENTI
+first-run screen offers only **Install ENTI locally**. The inherited remote
+connection implementation is retained behind the product flag
+`showExistingGatewaySetup`, but it is not shown in the current ENTI build. When
+enabled for a future product decision, Desktop probes the gateway to discover
+token or OAuth authentication, requires a successful HTTP and WebSocket
+connection test, and saves the connection using the same encrypted Desktop
+configuration used by Settings.
 
 In remote mode the gateway host is the execution boundary: agent tools,
 terminal commands, and file operations run against the remote Hermes host, not
@@ -210,9 +210,9 @@ Boot logs land in `HERMES_HOME/logs/desktop.log` (includes backend output and re
 
 ```bash
 # Force a clean first-launch setup
-rm "$HOME/.enti/hermes-agent/.hermes-bootstrap-complete"
+rm "$HOME/.enti/enti-agent/.hermes-bootstrap-complete"
 # Rebuild a broken Python venv
-rm -rf "$HOME/.enti/hermes-agent/venv"
+rm -rf "$HOME/.enti/enti-agent/venv"
 # Reset a stuck macOS microphone prompt (macOS only)
 tccutil reset Microphone ai.enti.desktop
 ```
@@ -221,9 +221,9 @@ tccutil reset Microphone ai.enti.desktop
 
 ```powershell
 # Force a clean first-launch setup
-Remove-Item "$env:LOCALAPPDATA\enti\hermes-agent\.hermes-bootstrap-complete"
+Remove-Item "$env:LOCALAPPDATA\enti\enti-agent\.hermes-bootstrap-complete"
 # Rebuild a broken Python venv
-Remove-Item -Recurse -Force "$env:LOCALAPPDATA\enti\hermes-agent\venv"
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\enti\enti-agent\venv"
 ```
 
 > The default ENTI agent home on Windows is `%LOCALAPPDATA%\enti`. Set the inherited `HERMES_HOME` bridge only for development or a deliberate relocation.

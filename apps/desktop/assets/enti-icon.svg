@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">ENTI</title>
+  <rect x="64" y="48" width="896" height="896" rx="208" fill="#fafafa"/>
+  <rect x="64.5" y="48.5" width="895" height="895" rx="207.5" fill="none" stroke="#d9d8d4"/>
+  <g fill="none" stroke="#16161a" stroke-width="58" stroke-linecap="butt">
+    <line x1="432" y1="330" x2="592" y2="330"/>
+    <line x1="272" y1="512" x2="752" y2="512"/>
+    <line x1="368" y1="694" x2="656" y2="694"/>
+  </g>
+</svg>

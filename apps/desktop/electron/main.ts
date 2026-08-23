@@ -675,7 +675,7 @@ function resolveHermesHome() {
   }
 
   if (USER_DATA_OVERRIDE) {
-    return path.join(path.resolve(USER_DATA_OVERRIDE), 'hermes-home')
+    return path.join(path.resolve(USER_DATA_OVERRIDE), 'enti-home')
   }
 
   if (IS_WINDOWS) {
@@ -707,10 +707,10 @@ function pathWithHermesManagedNode(...entries) {
   return [...managed, ...entries, process.env.PATH].filter(Boolean).join(path.delimiter)
 }
 
-// ACTIVE_HERMES_ROOT — the canonical mutable Hermes install. Same path
-// install.ps1 / install.sh use, so a desktop-only user and a CLI-only user end
-// up with identical layouts and can share one install.
-const ACTIVE_HERMES_ROOT = path.join(HERMES_HOME, 'hermes-agent')
+// ACTIVE_HERMES_ROOT — the canonical mutable agent-engine install. ENTI keeps
+// this checkout under its own product-named directory so no visible or
+// user-owned path is shared with a separately installed Hermes app.
+const ACTIVE_HERMES_ROOT = path.join(HERMES_HOME, PRODUCT.managedRuntimeDirectoryName)
 // VENV_ROOT — venv lives inside the repo, exactly like install.ps1 does it.
 const VENV_ROOT = path.join(ACTIVE_HERMES_ROOT, 'venv')
 // BOOTSTRAP_COMPLETE_MARKER — written by the first-launch bootstrap runner

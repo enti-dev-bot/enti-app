@@ -20,12 +20,12 @@ The packaged ENTI desktop app uses its own locations by default:
 This keeps ENTI sessions, credentials, settings, and updates separate from an
 installed Hermes app.
 
-The first bootstrap keeps the inherited internal bundle/executable filename
-`Hermes` so the mature cross-platform rebuild and rollback machinery continues
-to work unchanged. Users see the ENTI application name, app identifier,
-shortcuts, installer name, data directories, deep-link scheme, and macOS helper
-names. Renaming the internal executable can be a later, separately tested
-migration.
+The macOS bundle is `ENTI.app` and its executable is `ENTI`, so it can be
+installed beside the upstream `Hermes.app` without a filesystem or
+LaunchServices collision. Inherited Python module and command names remain
+`hermes` to preserve agent-runtime compatibility. Users see the ENTI
+application name, app identifier, shortcuts, installer name, data directories,
+deep-link scheme, and macOS helper names.
 
 ## Development loop
 

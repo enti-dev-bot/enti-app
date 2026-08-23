@@ -5,6 +5,7 @@
   "deepLinkScheme": "enti",
   "devDeepLinkScheme": "enti-dev",
   "homeDirectoryName": ".enti",
+  "allowDiscoveredHermesRuntime": false,
   "nousDiagnosticsUploadEnabled": false,
   "repository": {
     "owner": "enti-dev-bot",

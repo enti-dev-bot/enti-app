@@ -19,6 +19,7 @@ test('desktop package identity agrees with the ENTI product contract', () => {
   assert.equal(PACKAGE.build.mac.extendInfo.CFBundleName, PRODUCT.appName)
   assert.equal(PACKAGE.build.mac.executableName, PRODUCT.appName)
   assert.equal(PACKAGE.build.mac.extendInfo.CFBundleExecutable, PACKAGE.build.mac.executableName)
+  assert.equal(PRODUCT.allowDiscoveredHermesRuntime, false)
 })
 
 test('desktop updater recognizes the ENTI repository, not upstream, as official', () => {

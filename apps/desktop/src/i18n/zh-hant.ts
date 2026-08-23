@@ -2178,7 +2178,7 @@ export const zhHant = defineLocale({
     installTo: '將安裝至',
     retryAfterRun: '我已執行 -- 重試',
     setupChoiceTitle: '設定 ENTI',
-    setupChoiceDesc: '將此應用程式連線到您已執行的 ENTI 閘道，或在這台電腦上本機安裝 ENTI。',
+    setupChoiceDesc: '在這台電腦上本機安裝 ENTI 即可開始。',
     connectExistingTitle: '連線到現有 ENTI',
     connectExistingShort: '連線現有環境',
     connectExistingDesc: '使用工作階段權杖或瀏覽器登入連線遠端後端。不會啟動本機安裝。',
@@ -2719,7 +2719,7 @@ export const zhHant = defineLocale({
       reject: '拒絕',
       alwaysTitle: '一律允許此指令？',
       alwaysDescription: pattern =>
-        `這會將「${pattern}」模式加入永久允許清單（~/.hermes/config.yaml）。ENTI 對類似指令將不再詢問，包括目前工作階段和未來工作階段。`,
+        `這會將「${pattern}」模式加入永久允許清單（~/.enti/config.yaml）。ENTI 對類似指令將不再詢問，包括目前工作階段和未來工作階段。`,
       alwaysAllow: '一律允許'
     },
     clarify: {

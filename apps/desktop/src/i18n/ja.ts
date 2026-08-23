@@ -2250,8 +2250,7 @@ export const ja = defineLocale({
     installTo: 'インストール先',
     retryAfterRun: '実行しました — 再試行',
     setupChoiceTitle: 'ENTI をセットアップ',
-    setupChoiceDesc:
-      'すでに実行している ENTI ゲートウェイに接続するか、このコンピューターに ENTI をローカルインストールします。',
+    setupChoiceDesc: '開始するには、このコンピューターに ENTI をローカルインストールします。',
     connectExistingTitle: '既存の ENTI に接続',
     connectExistingShort: '既存環境に接続',
     connectExistingDesc:
@@ -2811,7 +2810,7 @@ export const ja = defineLocale({
       reject: '拒否',
       alwaysTitle: 'このコマンドを常に許可しますか？',
       alwaysDescription: pattern =>
-        `これにより "${pattern}" パターンが永続的な許可リスト (~/.hermes/config.yaml) に追加されます。ENTI はこのセッションや将来のセッションで、このようなコマンドについて再度尋ねません。`,
+        `これにより "${pattern}" パターンが永続的な許可リスト (~/.enti/config.yaml) に追加されます。ENTI はこのセッションや将来のセッションで、このようなコマンドについて再度尋ねません。`,
       alwaysAllow: '常に許可'
     },
     clarify: {

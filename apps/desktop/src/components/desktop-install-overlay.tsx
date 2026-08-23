@@ -16,6 +16,7 @@ import type {
 } from '@/global'
 import { useI18n } from '@/i18n'
 import { AlertCircle, ChevronDown, ChevronRight, Globe, iconSize, Loader2, Monitor } from '@/lib/icons'
+import { PRODUCT } from '@/lib/product'
 import { capitalize } from '@/lib/text'
 import { cn } from '@/lib/utils'
 
@@ -50,6 +51,8 @@ interface DesktopInstallOverlayProps {
   /** When false, the overlay never renders -- useful for dev when we want
    * to suppress it entirely. */
   enabled?: boolean
+  /** Product switch for the retained remote-gateway first-run path. */
+  showExistingGatewaySetup?: boolean
 }
 
 interface StageRowProps {
@@ -268,7 +271,10 @@ function applyEvent(state: DesktopBootstrapState, ev: DesktopBootstrapEvent): De
   return state
 }
 
-export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayProps) {
+export function DesktopInstallOverlay({
+  enabled = true,
+  showExistingGatewaySetup = PRODUCT.showExistingGatewaySetup
+}: DesktopInstallOverlayProps) {
   const { t } = useI18n()
   const copy = t.install
 
@@ -392,7 +398,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
     return null
   }
 
-  if (remoteOpen) {
+  if (remoteOpen && showExistingGatewaySetup) {
     return <FirstRunRemoteForm onBack={() => setRemoteOpen(false)} />
   }
 
@@ -408,18 +414,20 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
             </div>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <button
-              className="rounded-lg border border-(--ui-stroke-tertiary) bg-(--ui-bg-quinary) p-4 text-left transition hover:bg-(--chrome-action-hover)"
-              onClick={() => setRemoteOpen(true)}
-              type="button"
-            >
-              <div className="flex items-center gap-2 text-sm font-medium">
-                <Globe className="size-4 text-muted-foreground" />
-                <span>{copy.connectExistingTitle}</span>
-              </div>
-              <p className="mt-2 text-sm leading-5 text-muted-foreground">{copy.connectExistingDesc}</p>
-            </button>
+          <div className={cn('mt-6 grid gap-3', showExistingGatewaySetup && 'sm:grid-cols-2')}>
+            {showExistingGatewaySetup ? (
+              <button
+                className="rounded-lg border border-(--ui-stroke-tertiary) bg-(--ui-bg-quinary) p-4 text-left transition hover:bg-(--chrome-action-hover)"
+                onClick={() => setRemoteOpen(true)}
+                type="button"
+              >
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <Globe className="size-4 text-muted-foreground" />
+                  <span>{copy.connectExistingTitle}</span>
+                </div>
+                <p className="mt-2 text-sm leading-5 text-muted-foreground">{copy.connectExistingDesc}</p>
+              </button>
+            ) : null}
 
             <button
               className="rounded-lg border border-(--ui-stroke-tertiary) bg-(--ui-bg-quinary) p-4 text-left transition hover:bg-(--chrome-action-hover) disabled:cursor-wait disabled:opacity-60"
@@ -515,10 +523,12 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
               {copy.installTo} <code className="font-mono text-(--ui-text-secondary)">{ups.activeRoot}</code>
             </span>
             <div className="flex items-center gap-2">
-              <Button onClick={() => setRemoteOpen(true)} size="sm" variant="secondary">
-                <Globe className="size-4" />
-                {copy.connectExistingShort}
-              </Button>
+              {showExistingGatewaySetup ? (
+                <Button onClick={() => setRemoteOpen(true)} size="sm" variant="secondary">
+                  <Globe className="size-4" />
+                  {copy.connectExistingShort}
+                </Button>
+              ) : null}
               <Button onClick={() => window.location.reload()} size="sm" variant="default">
                 {copy.retryAfterRun}
               </Button>

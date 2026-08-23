@@ -20,6 +20,8 @@ test('desktop package identity agrees with the ENTI product contract', () => {
   assert.equal(PACKAGE.build.mac.executableName, PRODUCT.appName)
   assert.equal(PACKAGE.build.mac.extendInfo.CFBundleExecutable, PACKAGE.build.mac.executableName)
   assert.equal(PRODUCT.allowDiscoveredHermesRuntime, false)
+  assert.equal(PRODUCT.managedRuntimeDirectoryName, 'enti-agent')
+  assert.equal(PRODUCT.showExistingGatewaySetup, false)
 })
 
 test('desktop updater recognizes the ENTI repository, not upstream, as official', () => {
@@ -31,5 +33,6 @@ test('desktop updater recognizes the ENTI repository, not upstream, as official'
 test('ENTI and Hermes use different app, storage, and deep-link identities', () => {
   assert.notEqual(PRODUCT.appId, 'com.nousresearch.hermes')
   assert.notEqual(PRODUCT.homeDirectoryName, '.hermes')
+  assert.notEqual(PRODUCT.managedRuntimeDirectoryName, 'hermes-agent')
   assert.notEqual(PRODUCT.deepLinkScheme, 'hermes')
 })

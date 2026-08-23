@@ -606,7 +606,7 @@ export const host = {
     const bridge = window.hermesDesktop?.connections
 
     if (!bridge) {
-      throw new Error('This Desktop build has no connection registry. Update Hermes Desktop.')
+      throw new Error('This Desktop build has no connection registry. Update ENTI Desktop.')
     }
 
     const registryPayload = await bridge.list()
@@ -623,7 +623,7 @@ export const host = {
     const roster = window.hermesDesktop?.getAgentRoster
 
     if (!roster) {
-      throw new Error('This Desktop build cannot enumerate multi-source agents. Update Hermes Desktop.')
+      throw new Error('This Desktop build cannot enumerate multi-source agents. Update ENTI Desktop.')
     }
 
     return roster()
@@ -925,7 +925,7 @@ export const host = {
     const getProfileRoutes = desktop?.getProfileRoutes
 
     if (!getProfileRoutes) {
-      throw new Error('Hermes Desktop connection routing unavailable')
+      throw new Error('ENTI Desktop connection routing unavailable')
     }
 
     let profiles = $profiles.get()
@@ -956,7 +956,7 @@ export const host = {
     const gateway = $gateway.get()
 
     if (!gateway) {
-      throw new Error('Hermes gateway unavailable')
+      throw new Error('ENTI gateway unavailable')
     }
 
     return gateway.request<T>(method, params)

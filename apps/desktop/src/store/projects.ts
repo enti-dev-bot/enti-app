@@ -341,7 +341,7 @@ async function gatewayRequest<T>(method: string, params: Record<string, unknown>
   }
 
   if (!gateway) {
-    throw new Error('Hermes gateway is not connected')
+    throw new Error('ENTI gateway is not connected')
   }
 
   return gateway.request<T>(method, params)
@@ -395,7 +395,7 @@ async function activeProjectsContext(): Promise<ActiveProjectsContext> {
   }
 
   if (!gateway || gateway !== activeGateway() || profile !== projectProfile()) {
-    throw new Error('Active Hermes profile changed while connecting')
+    throw new Error('Active ENTI profile changed while connecting')
   }
 
   return { gateway, profile }

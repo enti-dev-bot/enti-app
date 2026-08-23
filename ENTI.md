@@ -14,11 +14,14 @@ module and command names for upstream compatibility.
 The packaged ENTI desktop app uses its own locations by default:
 
 - Agent data: `~/.enti`
+- Managed runtime and checkout: `~/.enti/hermes-agent`
 - Electron data on macOS: `~/Library/Application Support/ENTI`
 - Deep links: `enti://` (`enti-dev://` in development)
 
 This keeps ENTI sessions, credentials, settings, and updates separate from an
-installed Hermes app.
+installed Hermes app. ENTI does not automatically borrow a `hermes` command or
+Python module discovered elsewhere on the machine; a normal first launch uses
+the ENTI-managed runtime or bootstraps it from the ENTI repository.
 
 The macOS bundle is `ENTI.app` and its executable is `ENTI`, so it can be
 installed beside the upstream `Hermes.app` without a filesystem or

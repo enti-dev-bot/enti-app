@@ -261,6 +261,7 @@ import {
 } from './remote-liveness'
 import { missingRendererAssets } from './renderer-bundle'
 import { attachRendererConsoleCapture, formatRendererBoundaryReport } from './renderer-log'
+import { resolveRuntimeDiscoveryPolicy } from './runtime-discovery-policy'
 import {
   buildInstanceWindowUrl,
   buildSessionWindowUrl,
@@ -4483,12 +4484,17 @@ function resolveHermesBackend(backendArgs) {
     rememberLog('[bootstrap] repair requested; bypassing the usable active runtime to re-run the installer')
   }
 
+  const runtimePolicy = resolveRuntimeDiscoveryPolicy(PRODUCT, process.env)
+
   // 4. Existing `hermes` on PATH -- installed via install.ps1 / install.sh from
   //    a previous tool-only setup, or pip-installed system-wide. Use it but
   //    do NOT write a bootstrap marker; the user did this themselves and we
   //    don't want to take ownership of an install we didn't perform.
   //    HERMES_DESKTOP_IGNORE_EXISTING=1 forces the bootstrap path for testing.
-  if (process.env.HERMES_DESKTOP_IGNORE_EXISTING !== '1') {
+  //    ENTI disables automatic discovery here so it never borrows the upstream
+  //    Hermes installation. An explicit HERMES_DESKTOP_HERMES deployment
+  //    override remains supported by the product policy.
+  if (runtimePolicy.probeHermesCommand) {
     let hermesCommand = null
     const hermesOverride = process.env.HERMES_DESKTOP_HERMES
 
@@ -4559,30 +4565,32 @@ function resolveHermesBackend(backendArgs) {
   // 5. Last-ditch: pip-installed hermes_cli module via system Python.
   //    Same rationale as #4 -- the user installed this; we use it but don't
   //    take ownership.
-  const python = findSystemPython()
+  if (runtimePolicy.probeSystemPython) {
+    const python = findSystemPython()
 
-  if (python) {
-    // Same smoke-test rationale as step 4: a system Python in the
-    // SUPPORTED_VERSIONS range can be registered (PEP 514) without
-    // having hermes_cli installed -- common on dev boxes that have
-    // a python.org install from prior unrelated work. Returning that
-    // backend hands the spawn step a guaranteed ModuleNotFoundError.
-    // Verify the import works before trusting the candidate; on
-    // failure, fall through to step 6 so the bootstrap runner pulls
-    // a uv-managed 3.11 into %LOCALAPPDATA%\hermes\hermes-agent\venv.
-    if (canImportHermesCli(python)) {
-      return {
-        kind: 'python',
-        label: `installed hermes_cli module via ${python}`,
-        command: python,
-        args: ['-m', 'hermes_cli.main', ...backendArgs],
-        bootstrap: false,
-        env: {},
-        shell: false
+    if (python) {
+      // Same smoke-test rationale as step 4: a system Python in the
+      // SUPPORTED_VERSIONS range can be registered (PEP 514) without
+      // having hermes_cli installed -- common on dev boxes that have
+      // a python.org install from prior unrelated work. Returning that
+      // backend hands the spawn step a guaranteed ModuleNotFoundError.
+      // Verify the import works before trusting the candidate; on
+      // failure, fall through to step 6 so the bootstrap runner pulls
+      // a uv-managed 3.11 into the active product home.
+      if (canImportHermesCli(python)) {
+        return {
+          kind: 'python',
+          label: `installed hermes_cli module via ${python}`,
+          command: python,
+          args: ['-m', 'hermes_cli.main', ...backendArgs],
+          bootstrap: false,
+          env: {},
+          shell: false
+        }
       }
-    }
 
-    rememberLog(`Ignoring system Python ${python}: hermes_cli is not importable; falling through to bootstrap.`)
+      rememberLog(`Ignoring system Python ${python}: hermes_cli is not importable; falling through to bootstrap.`)
+    }
   }
 
   // 6. Nothing usable yet -- signal the bootstrap runner that we need to

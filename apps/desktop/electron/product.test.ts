@@ -10,10 +10,15 @@ import { canonicalGitHubRemote, OFFICIAL_REPO_CANONICAL, OFFICIAL_REPO_HTTPS_URL
 test('desktop package identity agrees with the ENTI product contract', () => {
   assert.equal(PACKAGE.name, 'enti-app')
   assert.equal(PACKAGE.productName, PRODUCT.appName)
+  assert.equal(PACKAGE.build.productName, PRODUCT.appName)
+  assert.notEqual(PACKAGE.build.productName, 'Hermes')
   assert.equal(PACKAGE.repository.url, `git+${PRODUCT.repository.httpsUrl}`)
   assert.equal(PACKAGE.build.appId, PRODUCT.appId)
   assert.equal(PACKAGE.build.protocols[0]?.schemes[0], PRODUCT.deepLinkScheme)
   assert.equal(PACKAGE.build.mac.extendInfo.CFBundleDisplayName, PRODUCT.appName)
+  assert.equal(PACKAGE.build.mac.extendInfo.CFBundleName, PRODUCT.appName)
+  assert.equal(PACKAGE.build.mac.executableName, PRODUCT.appName)
+  assert.equal(PACKAGE.build.mac.extendInfo.CFBundleExecutable, PACKAGE.build.mac.executableName)
 })
 
 test('desktop updater recognizes the ENTI repository, not upstream, as official', () => {

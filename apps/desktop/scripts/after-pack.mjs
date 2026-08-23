@@ -1,11 +1,11 @@
 /**
  * after-pack.mjs — electron-builder afterPack hook.
  *
- * Keeps the visible product identity aligned with the inherited internal
- * executable identity on every platform build. On macOS the main bundle keeps
- * the internal `Hermes` executable, so Electron's helper bundles must be
- * renamed to the visible ENTI name when CFBundleName is ENTI. On Windows the
- * packed executable receives the ENTI icon and metadata via rcedit.
+ * Keeps the visible product identity aligned on every platform build. The ENTI
+ * package normally produces ENTI helper bundles directly; the macOS rename is
+ * a compatibility guard for builder layouts that still derive helper names
+ * from the inherited `Hermes` executable. On Windows the packed executable
+ * receives the ENTI icon and metadata via rcedit.
  *
  * The macOS helper rename is launch-critical and fails the build if the
  * expected bundle layout changes. The Windows rcedit stamp is cosmetic and
@@ -14,7 +14,7 @@
  * electron-builder passes a context with:
  *   - electronPlatformName: 'win32' | 'darwin' | 'linux'
  *   - appOutDir:            the unpacked app directory for this target
- *   - packager.appInfo.productFilename: the exe basename (e.g. 'Hermes')
+ *   - packager.appInfo.productFilename: the product basename (e.g. 'ENTI')
  */
 
 import fs from 'node:fs'

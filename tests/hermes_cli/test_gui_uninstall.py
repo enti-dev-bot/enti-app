@@ -65,6 +65,15 @@ def test_gui_install_summary_shape(tmp_path, monkeypatch):
     assert summary["platform"] == sys.platform
 
 
+@pytest.mark.macos_only
+def test_macos_discovery_targets_only_enti_product():
+    paths = gu.packaged_gui_app_paths()
+
+    assert Path("/Applications/ENTI.app") in paths
+    assert Path("/Applications/Hermes.app") not in paths
+    assert gu.desktop_userdata_dir().name == "ENTI"
+
+
 
 
 
@@ -166,4 +175,3 @@ def test_uninstall_args_namespace_mode_mapping():
 
     full = uninstall._UninstallArgs(mode="full")
     assert full.gui is False and full.full is True and full.yes is True
-
